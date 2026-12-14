@@ -374,3 +374,62 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
  .nav>ul>li>a.btn[aria-current=page]:after{display:none}
  .nav-foot a{flex-direction:column;gap:2px;line-height:1.25;text-align:center}.nav-foot a small{font-weight:600;color:var(--muted);font-size:.8rem}
 }
+
+/* ===== Mobile refinement: centred, balanced layout ===== */
+@media (max-width:760px){
+ /* compact top: review bar on one line, contact strip moved into the menu and bottom bar */
+ .proto{padding:6px 12px;gap:8px;font-size:.72rem}.proto>span{display:none}
+ .proto a{font-size:.74rem}.proto button{padding:3px 10px;font-size:.72rem}
+ .topbar{display:none}
+ /* rhythm */
+ .section{padding:64px 0}.section.tight{padding:48px 0}
+ h1{font-size:clamp(2.2rem,9vw,2.9rem)}h2{font-size:clamp(1.75rem,7vw,2.25rem)}h3{font-size:1.35rem}
+ .lead{font-size:1.08rem}
+ /* hero & page heroes centred */
+ .hero{min-height:78vh;align-items:flex-end}.hero .wrap{text-align:center;padding-bottom:56px}
+ .hero h1,.hero p{margin-left:auto;margin-right:auto}.hero .actions{justify-content:center}
+ .hero .eyebrow{display:block;max-width:320px;margin:0 auto 14px}
+ .pagehero{min-height:52vh}.pagehero .wrap{text-align:center;padding-bottom:48px}.pagehero p{margin:0 auto}.crumb{justify-content:center}
+ .plainhead{text-align:center;padding:64px 0 48px}.plainhead p{margin:0 auto}
+ /* text blocks centred, lists kept readable */
+ .grid2>.rv:not(.checker):not(.formcard):not(.card):not(.photo):not(.mosaic):not(.gallery),.grid2>div:not(.checker):not(.card):not(.formcard),
+ .welcome-text,.split .txt,.band .panel,.who>div,.center,.step,.method,.card:not(.checker),.pcard .body,.quote-card,.infocard .eyebrow{ text-align:center}
+ .grid2 .actions,.welcome-text .actions,.split .txt .actions,.band .panel .actions,.who .actions,.card .actions,.pcard .actions{justify-content:center}
+ .ticks{display:inline-block;text-align:left;max-width:100%}
+ .words,.chips{justify-content:center}
+ .welcome-points li{text-align:center}
+ .signature{text-align:center}
+ .pcard .link-arrow,.step .link-arrow,.who .link-arrow{align-self:center}
+ .step:before{margin:0 auto 16px}
+ .method b{text-align:center}
+ .quote-card{border-left:0;border-top:4px solid var(--blue);border-radius:0 0 var(--r) var(--r);padding:26px 22px}
+ .price{text-align:center}
+ .split .txt{align-items:center}.split .txt .crumb{justify-content:center;display:flex}
+ .band{padding:0;min-height:auto;display:block}.band>img{position:relative;height:300px}.band .wrap{margin-top:-60px;padding-bottom:56px}.band .panel{margin:0 auto;max-width:none}
+ .qband{padding:90px 0}.qband blockquote{font-size:1.65rem}
+ /* forms, legal, faq, tables stay left-aligned for readability */
+ .formcard,.formcard *,.legal-doc,.legal-doc *,.faq,.faq *,.hours,.hours *,.nextsteps,.nextsteps *,.infocard dl,.infocard dl *,.checker,.checker *,.plan .item,.plan .item *{text-align:left}
+ .formcard .eyebrow,.formcard h2,.formcard>p.muted{text-align:center;display:block}
+ .contact-ways .way{align-items:center;text-align:center}.way .ic{margin:0 auto 8px}
+ .infocard{text-align:center}.infocard .eyebrow{display:block}
+ .map-wrap{padding:18px 12px}.legend{gap:10px 14px;font-size:.84rem}
+ .subnav .wrap{padding-left:16px;padding-right:16px}
+ .who{padding:48px 0;gap:24px}
+ .trust .wrap{grid-template-columns:1fr 1fr;gap:16px 12px;padding-top:22px;padding-bottom:22px}
+ .ti{flex-direction:column;text-align:center;gap:8px}.ti .ic{margin:0 auto}
+ .ins h3{text-align:center}
+ .endorse{text-align:center}
+ .gallery,.mosaic{margin-top:8px}
+ .fbrand,.fcta{text-align:center}.fcta{align-items:center}.fcta-eyebrow{justify-content:center}
+}
+@media (max-width:380px){.trust .wrap{grid-template-columns:1fr}}
+
+/* readability of photo headers on phones */
+@media (max-width:760px){
+ .pagehero:after{background:linear-gradient(180deg,rgba(20,18,60,.45) 0%,rgba(20,18,60,.55) 45%,rgba(20,18,60,.78) 100%)}
+ .hero:after{background:linear-gradient(180deg,rgba(20,18,60,.35) 0%,rgba(20,18,60,.5) 40%,rgba(20,18,60,.8) 100%)}
+ .pagehero h1,.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+ .pagehero .eyebrow,.hero .eyebrow{color:#DDEEFB}
+ .crumb,.crumb a{color:#fff;opacity:.92}
+ .planlist{grid-template-columns:1fr 1fr!important}.planlist div{text-align:center;font-size:.86rem;padding:12px 10px}
+}
