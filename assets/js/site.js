@@ -9,7 +9,8 @@ const msg=c=>{const n=SN[c],s=status(c);return s==='home'?`${n}: my home state. 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
 /* header & nav */
 const hamb=$('#hamb'),nav=$('#nav');const close=()=>{nav.classList.remove('open');hamb.setAttribute('aria-expanded','false');document.body.style.overflow=''};
-hamb.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);hamb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+const setTop=()=>{const b=$('#header').getBoundingClientRect().bottom;document.documentElement.style.setProperty('--navtop',Math.max(0,Math.round(b))+'px')};addEventListener('resize',()=>{if(nav.classList.contains('open'))setTop()});addEventListener('scroll',()=>{if(nav.classList.contains('open'))setTop()},{passive:true});
+hamb.addEventListener('click',()=>{setTop();const o=!nav.classList.contains('open');nav.classList.toggle('open',o);hamb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
 $$('.dd-btn').forEach(b=>b.addEventListener('click',e=>{const li=b.parentElement,o=!li.classList.contains('open');$$('.has-dd').forEach(x=>{if(x!==li){x.classList.remove('open');$('.dd-btn',x).setAttribute('aria-expanded','false')}});li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.has-dd'))$$('.has-dd').forEach(x=>{x.classList.remove('open');$('.dd-btn',x).setAttribute('aria-expanded','false')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$$('.has-dd').forEach(x=>x.classList.remove('open'))}});
