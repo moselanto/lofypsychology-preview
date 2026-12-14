@@ -8,11 +8,15 @@ const status=c=>c==='MN'?'home':NOTM.includes(c)?'no':PEND[c]?'pend':'in';
 const msg=c=>{const n=SN[c],s=status(c);return s==='home'?`${n}: my home state. I am licensed here (LP6070) and see clients in person and by telehealth.`:s==='in'?`${n}: yes. PSYPACT is in effect, so I can see you by telehealth while you are located in ${n}.`:s==='pend'?`${n}: not yet. ${n} has passed PSYPACT, but it is not in effect yet (${PEND[c]}).`:`${n}: not at this time. ${n} is not a PSYPACT member, so I am unable to offer telehealth there.`};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
 /* header & nav */
-const hamb=$('#hamb'),nav=$('#nav');const close=()=>{nav.classList.remove('open');hamb.setAttribute('aria-expanded','false');document.body.style.overflow=''};
+const hamb=$('#hamb'),nav=$('#nav');const close=()=>{nav.classList.remove('open');hamb.setAttribute('aria-expanded','false');document.body.style.overflow='';document.body.classList.remove('menu-open')};
 const setTop=()=>{const b=$('#header').getBoundingClientRect().bottom;document.documentElement.style.setProperty('--navtop',Math.max(0,Math.round(b))+'px')};addEventListener('resize',()=>{if(nav.classList.contains('open'))setTop()});addEventListener('scroll',()=>{if(nav.classList.contains('open'))setTop()},{passive:true});
-hamb.addEventListener('click',()=>{setTop();const o=!nav.classList.contains('open');nav.classList.toggle('open',o);hamb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+const more=$('#navmore');const chkMore=()=>{if(!more)return;nav.classList.toggle('can-more',nav.scrollTop+nav.clientHeight<nav.scrollHeight-24)};
+const openMenu=o=>{setTop();nav.classList.toggle('open',o);hamb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('menu-open',o);if(o){nav.scrollTop=0;setTimeout(chkMore,60);const c=$('#navclose');c&&c.focus({preventScroll:true})}else hamb.focus({preventScroll:true})};
+hamb.addEventListener('click',()=>openMenu(!nav.classList.contains('open')));const nc=$('#navclose');nc&&nc.addEventListener('click',()=>openMenu(false));
+nav.addEventListener('scroll',chkMore,{passive:true});more&&more.addEventListener('click',()=>nav.scrollBy({top:nav.clientHeight*.6,behavior:'smooth'}));
+$$('.dd-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(chkMore,250)));
 $$('.dd-btn').forEach(b=>b.addEventListener('click',e=>{const li=b.parentElement,o=!li.classList.contains('open');$$('.has-dd').forEach(x=>{if(x!==li){x.classList.remove('open');$('.dd-btn',x).setAttribute('aria-expanded','false')}});li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
-document.addEventListener('click',e=>{if(!e.target.closest('.has-dd'))$$('.has-dd').forEach(x=>{x.classList.remove('open');$('.dd-btn',x).setAttribute('aria-expanded','false')})});
+document.addEventListener('click',e=>{if(matchMedia('(max-width:1199px)').matches)return;if(!e.target.closest('.has-dd'))$$('.has-dd').forEach(x=>{x.classList.remove('open');$('.dd-btn',x).setAttribute('aria-expanded','false')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$$('.has-dd').forEach(x=>x.classList.remove('open'))}});
 $$('.nav a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').includes('#'))close()}));
 addEventListener('scroll',()=>{const y=scrollY;$('#header').classList.toggle('scrolled',y>10);$('#totop').classList.toggle('show',y>700)},{passive:true});
@@ -28,6 +32,8 @@ $$('[data-fs]').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.fs;
 $$('.year').forEach(y=>y.textContent=new Date().getFullYear());
 /* reveal */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e))}else $$('.rv').forEach(e=>e.classList.add('in'));
+/* mobile: open the menu group for the current page */
+if(matchMedia('(max-width:1199px)').matches){const a=$('.has-dd.active');if(a){a.classList.add('open');$('.dd-btn',a).setAttribute('aria-expanded','true')}}
 /* footer accordions: open on desktop, collapsible on phones */
 const fmq=matchMedia('(max-width:760px)');const fset=()=>$$('.fcol').forEach(d=>{d.open=!fmq.matches});fset();fmq.addEventListener?fmq.addEventListener('change',fset):fmq.addListener(fset);
 $$('.fcol summary').forEach(s=>s.addEventListener('click',e=>{if(!fmq.matches)e.preventDefault()}));
