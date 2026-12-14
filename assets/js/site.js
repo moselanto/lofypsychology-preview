@@ -28,6 +28,20 @@ $$('[data-fs]').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.fs;
 $$('.year').forEach(y=>y.textContent=new Date().getFullYear());
 /* reveal */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e))}else $$('.rv').forEach(e=>e.classList.add('in'));
+/* footer accordions: open on desktop, collapsible on phones */
+const fmq=matchMedia('(max-width:760px)');const fset=()=>$$('.fcol').forEach(d=>{d.open=!fmq.matches});fset();fmq.addEventListener?fmq.addEventListener('change',fset):fmq.addListener(fset);
+$$('.fcol summary').forEach(s=>s.addEventListener('click',e=>{if(!fmq.matches)e.preventDefault()}));
+/* insurance logo carousel (phones) */
+$$('.logos-wrap').forEach(w=>{const tr=$('.logos',w),items=$$('span',tr),dots=$('.logos-dots',w),prev=$('.prev',w),next=$('.next',w);if(!tr||!dots)return;
+ const per=()=>Math.max(1,Math.round(tr.clientWidth/(items[0].getBoundingClientRect().width+12)));
+ const pages=()=>Math.max(1,Math.ceil(items.length/per()));
+ const build=()=>{dots.innerHTML='';for(let i=0;i<pages();i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show logos '+(i+1)+' of '+pages());b.addEventListener('click',()=>go(i));dots.appendChild(b)}upd()};
+ const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
+ const go=i=>{i=Math.max(0,Math.min(pages()-1,i));tr.scrollTo({left:i*tr.clientWidth+i*0,behavior:'smooth'})};
+ const upd=()=>{const c=Math.min(cur(),pages()-1);$$('button',dots).forEach((b,i)=>b.setAttribute('aria-current',i===c));if(prev)prev.disabled=tr.scrollLeft<=4;if(next)next.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4};
+ prev&&prev.addEventListener('click',()=>go(cur()-1));next&&next.addEventListener('click',()=>go(cur()+1));
+ tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});addEventListener('resize',build);build();
+ let auto=setInterval(()=>{if(!fmq.matches||document.hidden)return;const c=cur();go(c+1>=pages()?0:c+1)},3500);['touchstart','pointerdown','focusin'].forEach(ev=>tr.addEventListener(ev,()=>{clearInterval(auto)},{passive:true}))});
 /* page features */
 if(page==='telehealth'){const info=$('.mapinfo'),sel=$('#stsel'),res=$('#stres');
  const show=c=>{$$('.usmap button').forEach(b=>b.classList.toggle('sel',b.dataset.st===c));info.textContent=msg(c);sel.value=c;const s=status(c);res.className='result show'+(s==='pend'?' warn':s==='no'?' no':'');res.innerHTML=msg(c)+(s==='in'||s==='home'?' <a href="contact.html?type=meet">Book a free meet and greet</a>.':'')};
