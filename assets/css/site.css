@@ -195,7 +195,7 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
 }
 @media print{.proto,.topbar,.header,.mobilebar,.totop,.crisis,footer,.subnav{display:none!important}.rv{opacity:1;transform:none}}
 
-/* v3.1 fixes & polish */
+/* fixes & polish */
 .nav a.btn,.nav a.btn[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}
 .nav a.btn:hover{background:var(--blue2);color:#fff}
 .nav a.btn[aria-current=page]{box-shadow:0 0 0 3px var(--sky)}
@@ -254,7 +254,7 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
 @media (max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.logos{grid-template-columns:repeat(2,1fr);gap:12px}.logos span{height:76px}.logos img{max-height:40px}}
 
-/* v3.3 welcome section */
+/* welcome section */
 .welcome{padding:130px 0 120px;background:linear-gradient(180deg,var(--linen) 0%,var(--cream) 100%);overflow:hidden}
 .welcome-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:90px;align-items:center}
 .welcome-media{position:relative;max-width:540px;margin:0 auto;width:100%}
