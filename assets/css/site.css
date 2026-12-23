@@ -1,5 +1,5 @@
 
-:root{--cream:#F8F4EE;--linen:#FDFBF8;--sand:#EFE7DB;--sand2:#E5DACB;--sky:#E4F1FA;--mint:#E7F2E4;--blue:#0B6FB3;--blue2:#07578E;--navy:#211D5E;--ink:#363B47;--muted:#6A707D;--line:#E7DED1;--sans:'Nunito Sans',system-ui,Arial,sans-serif;--head:'Jost','Nunito Sans',Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--max:1240px;--r:20px;--shadow:0 22px 60px rgba(33,29,94,.10);--fs:1}
+:root{--cream:#F8F4EE;--linen:#FDFBF8;--sand:#EFE7DB;--sand2:#E5DACB;--sky:#E4F1FA;--mint:#E7F2E4;--blue:#0B6FB3;--blue2:#07578E;--navy:#211D5E;--ink:#363B47;--muted:#5C626E;--line:#E7DED1;--sans:'Nunito Sans',system-ui,Arial,sans-serif;--head:'Jost','Nunito Sans',Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--max:1240px;--r:20px;--shadow:0 22px 60px rgba(33,29,94,.10);--fs:1}
 *{box-sizing:border-box}html{font-size:calc(100% * var(--fs));scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 1.06rem/1.78 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:var(--blue);text-underline-offset:4px}a:hover{color:var(--navy)}
@@ -865,3 +865,27 @@ body .plan .who-tag{font-size:.78rem}body .mobile-dock a span{font-size:.76rem}
 }
 @media (max-width:380px){body .mobile-dock a span{font-size:.74rem}.mobile-dock svg{width:19px;height:19px;padding:6px}}
 @media (max-width:1024px){body .mobile-dock a.dock-cta[aria-current=page]{color:var(--navy);background:transparent}}
+
+/* ===== Button state lock (23 Dec): buttons keep their own colours in every context, incl. footer link rules and sticky hover after a tap ===== */
+a.btn,a.btn:link,a.btn:visited,a.btn:hover,a.btn:focus,a.btn:active{text-decoration:none}
+a.btn.light,a.btn.light:link,a.btn.light:visited{background:#fff;border-color:#fff;color:var(--navy)}
+a.btn.light:hover,a.btn.light:focus-visible,a.btn.light:active{background:#E3F0FA;border-color:#E3F0FA;color:var(--navy)}
+a.btn.outline-light,a.btn.outline-light:link,a.btn.outline-light:visited{background:transparent;border-color:#fff;color:#fff}
+a.btn.outline-light:hover,a.btn.outline-light:focus-visible,a.btn.outline-light:active{background:#fff;border-color:#fff;color:var(--navy)}
+a.btn.ghost:hover,a.btn.ghost:focus-visible{color:#fff}
+a.btn:not(.light):not(.outline-light):not(.ghost):hover,a.btn:not(.light):not(.outline-light):not(.ghost):focus-visible{color:#fff}
+.btn:focus-visible{outline:3px solid #A9D3F2;outline-offset:3px}
+.bg-linen .btn:focus-visible,.bg-sand .btn:focus-visible,.bg-sky .btn:focus-visible,.bg-mint .btn:focus-visible,main .btn:focus-visible{outline-color:var(--blue)}
+footer .btn:focus-visible,.site-footer .btn:focus-visible,.bg-navy .btn:focus-visible{outline-color:#A9D3F2}
+@media (hover:none){.btn:hover{transform:none}a.btn.light:hover{background:#fff;border-color:#fff}a.btn.outline-light:hover{background:transparent;color:#fff}a.btn.outline-light:active{background:#fff;color:var(--navy)}}
+/* ===== Contrast pass (23 Dec): every text/background pair meets WCAG AA ===== */
+a.btn.ghost:focus-visible,a.btn.ghost:active{background:var(--blue);border-color:var(--blue);color:#fff}
+.script,.fa-num{color:#957033}
+.bg-navy .script,.qband .script,.pagehero .script,footer .script,.site-footer .script,.hm-hero .script,.fa-hero.dark .script{color:var(--gold)}
+.bg-sky .muted,.bg-sky small,.hm-psy-facts span,.hm-psy small,.hm-psy .muted{color:#565C68}
+.plainhead .crumb,.plainhead .crumb a{color:#565C68}
+.s-no{color:#5C564D!important}
+.plainhead .eyebrow{color:#0A5C94}
+.num{background-color:#3D7F55}
+.bg-sand .eyebrow{color:#0A5C94}
+.cp-list .num,.num{background:#3D7F55!important}
