@@ -655,3 +655,56 @@ h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
 .ab-where h2{margin:0 0 16px}
 @media (max-width:900px){.ab-where-grid{grid-template-columns:1fr;gap:34px;text-align:center}.ab-where p{text-align:left}}
 @media (max-width:560px){h1{font-size:2.6rem}h2{font-size:2rem}.hm-hero .ab-intro h1,.ab-intro h1{font-size:2.75rem}.script{font-size:2rem}}
+
+/* FAM seal and Foster & adoption page 21:00 */
+.hm-ti.seal{background:none;width:50px;height:50px}.hm-ti.seal img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,90,80,.18))}
+.acc-mark.img.seal{width:54px;height:54px}
+.cred-stack{display:grid;gap:24px}
+.cred.fam .cred-badge img{filter:drop-shadow(0 14px 26px rgba(0,95,85,.22))}
+.cred-links{display:flex;flex-wrap:wrap;gap:6px 22px}.cred-links .link-arrow{padding:6px 0}
+.who-links{display:flex;flex-direction:column;gap:6px}
+.fa-hero{background:linear-gradient(180deg,var(--sand) 0%,var(--cream) 100%);padding:44px 0 90px}
+.fa-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.fa-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5vw,4.4rem);margin:4px 0 18px}
+.fa-hero .crumb{margin-bottom:18px}
+.fa-hero .lead{max-width:560px}
+.fa-hero .actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:26px}
+.fa-hero-media{position:relative;max-width:470px;justify-self:end;width:100%}
+.fa-frame{margin:0;aspect-ratio:4/5;border-radius:240px 240px 24px 24px;overflow:hidden;border:8px solid #fff;box-shadow:var(--shadow);background:var(--sand2)}
+.fa-frame img{width:100%;height:100%;object-fit:cover}
+.fa-hero-media:before{content:"";position:absolute;inset:26px -22px -22px 26px;border-radius:240px 240px 24px 24px;background:#DDEDE9;z-index:-1}
+.fa-hero-media{z-index:0}
+.fa-float{position:absolute;left:-38px;bottom:42px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px rgba(33,29,94,.16);text-decoration:none;border-top:3px solid var(--gold);max-width:290px}
+.fa-float img{width:64px;height:64px;flex:none}
+.fa-float b{display:block;font:500 1.02rem/1.2 var(--head);color:#00675E}.fa-float small{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.fa-cred-wrap{margin-top:-46px;position:relative;z-index:2}
+.fa-cred{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:center;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:24px;padding:38px 48px;box-shadow:var(--shadow)}
+.fa-cred-seal{display:block;transition:transform .25s}.fa-cred-seal:hover{transform:translateY(-3px) rotate(-2deg)}
+.fa-cred-seal img{width:100%;height:auto;filter:drop-shadow(0 16px 28px rgba(0,95,85,.25))}
+.fa-cred h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.5rem)}
+.fa-cred-links{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:8px}
+.fa-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:10px}
+.fa-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:0 12px 34px rgba(33,29,94,.06);transition:transform .25s,box-shadow .25s}
+.fa-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.fa-card .hm-ti{margin-bottom:16px}.fa-card h3{font-size:1.3rem;margin-bottom:8px}.fa-card p{font-size:.98rem;margin:0}
+.fa-bring{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.fa-bring-ph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow)}.fa-bring-ph img{width:100%;height:100%;object-fit:cover}
+.fa-chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.fa-chips li{margin:0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.92rem;font-weight:600;color:var(--navy)}
+.fa-chips li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:middle}
+.fa-ways{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fa-way{margin:0;display:flex;gap:20px;background:var(--linen);border:1px solid var(--line);border-radius:20px;padding:28px}
+.fa-num{flex:none;font:500 2.2rem/1 var(--serif);color:var(--gold);min-width:44px}
+.fa-way h3{font-size:1.3rem;margin-bottom:6px}.fa-way p{margin:0 0 6px;font-size:.98rem}
+.fa-quote{background:var(--navy);color:#fff;padding:80px 0;text-align:center}
+.fa-quote blockquote{margin:0}.fa-quote blockquote p{font:italic 500 clamp(1.7rem,3.2vw,2.6rem)/1.3 var(--serif);color:#fff;margin:0 0 14px}
+.fa-quote cite{font:600 .82rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.fa-quote-note{margin:24px auto 0;color:#D9DCF0;max-width:560px}
+.fa-facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fa-facts>div{padding:30px 30px;border-left:1px solid var(--line)}.fa-facts>div:first-child{border-left:0}
+.fa-facts b{display:block;font:500 1.15rem/1.3 var(--head);color:var(--navy);margin-bottom:6px}.fa-facts p{font-size:.96rem;margin:0 0 8px}
+@media (max-width:1100px){.fa-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.fa-hero-grid,.fa-bring{grid-template-columns:1fr;gap:44px}.fa-hero-media{justify-self:center;max-width:400px}.fa-float{left:-10px}.fa-ways{grid-template-columns:1fr}.fa-facts{grid-template-columns:1fr}.fa-facts>div{border-left:0;border-top:1px solid var(--line)}.fa-facts>div:first-child{border-top:0}}
+@media (max-width:760px){.fa-hero{padding:28px 0 70px;text-align:left}.fa-cred{grid-template-columns:1fr;justify-items:center;text-align:center;padding:30px 22px;gap:22px}.fa-cred-seal{max-width:170px}.fa-cred-links{justify-content:center}.fa-hero-media{max-width:330px}.fa-float{left:0;right:0;margin:auto;bottom:-30px;max-width:280px}.fa-cards{grid-template-columns:1fr}.fa-way{padding:22px;gap:14px}.fa-quote{padding:60px 0}.cred-links{justify-content:center}}
+.fa-hero{overflow:hidden}@media (max-width:760px){.fa-hero-media:before{inset:18px -12px -14px 18px}}
+.fa-hero .crumb,.fa-hero .crumb a{color:var(--muted);opacity:1}.fa-hero .crumb a{text-decoration:underline;text-decoration-color:var(--line)}
