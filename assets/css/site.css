@@ -585,3 +585,37 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
  .hm-help{grid-template-columns:1fr}.hm-help-card{text-align:left}.hm-help-ph{width:68px;height:68px}
  .hm-collage{min-height:300px}.hm-fee{padding:26px 22px;text-align:left}.hm-logos{grid-template-columns:1fr 1fr}.hm-map{padding:16px}.usmap.mini{gap:2px}.usmap.mini span{font-size:.5rem;border-radius:3px}
  .hm-checks{flex-direction:column;align-items:center;gap:8px}.hm-hero .ab-intro h1{font-size:2.45rem}}
+/* Home: telehealth across states (improved) + slim fees (23 Dec 2026, 16:50) */
+.hm-psy{padding:120px 0;background:linear-gradient(180deg,var(--cream) 0%,var(--sky) 100%)}
+.hm-psy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.hm-psy-media{position:relative;margin:0 0 40px}
+.hm-psy-photo{aspect-ratio:5/4.6;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(33,29,94,.18)}
+.hm-psy-photo img{width:100%;height:100%;object-fit:cover}
+.hm-psy-media::before{content:"";position:absolute;inset:-22px 40px 40px -22px;border-radius:32px;background:var(--sand);z-index:-1}
+.hm-psy-badge{position:absolute;right:-28px;bottom:-40px;display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 22px 16px 16px;box-shadow:0 22px 50px rgba(33,29,94,.18);max-width:360px}
+.hm-psy-badge img{width:74px;height:84px;object-fit:contain;display:block;transition:transform .25s}.hm-psy-badge a:hover img{transform:scale(1.05)}
+.hm-psy-badge b{display:block;font:500 1rem/1.3 var(--head);color:var(--navy)}.hm-psy-badge small{display:block;font-size:.8rem;color:var(--muted);margin:3px 0 6px}
+.hm-psy-badge span a{font-size:.84rem;font-weight:700;color:var(--blue);text-decoration:none}.hm-psy-badge span a:hover{text-decoration:underline}
+.hm-psy-text h2{font-size:clamp(2.1rem,3.4vw,2.9rem);line-height:1.12;margin:0 0 20px;color:var(--navy)}
+.hm-psy-text h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--blue)}
+.hm-psy-text>p{font-size:1.06rem;line-height:1.8}
+.hm-psy-facts{list-style:none;margin:26px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #CFE0EE;border-bottom:1px solid #CFE0EE}
+.hm-psy-facts li{margin:0;padding:18px 16px 18px 0}.hm-psy-facts li+li{padding-left:18px;border-left:1px solid #CFE0EE}
+.hm-psy-facts b{display:block;font:500 1.7rem/1.1 var(--head);color:var(--blue)}.hm-psy-facts span{display:block;font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.35}
+.hm-psy-check{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(33,29,94,.06)}
+.hm-psy-check label{display:block;font-weight:700;font-size:.92rem;color:var(--navy);margin-bottom:10px}
+.hm-psy-check select{width:100%}
+.hm-psy-check .result{margin-top:12px}
+.hm-fees2{padding:90px 0}
+.hm-fees2-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;max-width:1080px}
+.hm-fees2 h2{margin:0 0 14px}.hm-fees2 .lead{margin-bottom:18px}
+.hm-fee2{background:var(--linen);border:1px solid var(--line);border-radius:22px;padding:30px 34px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.hm-fee2-price{text-align:center;padding-right:30px;border-right:1px solid var(--line)}
+.hm-fee2-price span{display:block;font:700 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.hm-fee2-price b{display:block;font:500 3rem/1.05 var(--head);color:var(--navy);margin:6px 0 2px}.hm-fee2-price small{color:var(--muted);font-size:.85rem}
+.hm-fee2 .ticks{margin:0}.hm-fee2 .note{grid-column:1/-1}
+@media (max-width:1000px){.hm-psy-grid{grid-template-columns:1fr;gap:70px}.hm-psy-media{max-width:620px;width:100%;margin:0 auto 40px}.hm-psy-badge{right:16px}.hm-fees2-grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:760px){.hm-psy{padding:80px 0}.hm-psy-text{text-align:center}.hm-psy-text>p{text-align:left}.hm-psy-check{text-align:left}
+ .hm-psy-badge{position:relative;right:auto;bottom:auto;margin:-46px auto 0;max-width:330px;text-align:left}.hm-psy-media::before{inset:-14px 24px 24px -14px}
+ .hm-psy-facts li{padding:14px 8px 14px 0}.hm-psy-facts li+li{padding-left:10px}.hm-psy-facts b{font-size:1.35rem}
+ .hm-fees2{text-align:center}.hm-fee2{grid-template-columns:1fr;gap:18px;text-align:left;padding:26px 22px}.hm-fee2-price{border-right:0;padding:0 0 16px;border-bottom:1px solid var(--line)}}

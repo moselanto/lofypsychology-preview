@@ -49,7 +49,7 @@ $$('.logos-wrap').forEach(w=>{const tr=$('.logos',w),items=$$('span',tr),dots=$(
  tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});addEventListener('resize',build);build();
  let auto=setInterval(()=>{if(!fmq.matches||document.hidden)return;const c=cur();go(c+1>=pages()?0:c+1)},3500);['touchstart','pointerdown','focusin'].forEach(ev=>tr.addEventListener(ev,()=>{clearInterval(auto)},{passive:true}))});
 /* page features */
-if(page==='telehealth'){const info=$('.mapinfo'),sel=$('#stsel'),res=$('#stres');
+if($('#stsel')){const info=$('.mapinfo')||{},sel=$('#stsel'),res=$('#stres');
  const show=c=>{$$('.usmap button').forEach(b=>b.classList.toggle('sel',b.dataset.st===c));info.textContent=msg(c);sel.value=c;const s=status(c);res.className='result show'+(s==='pend'?' warn':s==='no'?' no':'');res.innerHTML=msg(c)+(s==='in'||s==='home'?' <a href="contact.html?type=meet">Book a free meet and greet</a>.':'')};
  $$('.usmap button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.st)));sel.addEventListener('change',()=>sel.value&&show(sel.value))}
 if(page==='fees'){const s=$('#plansel'),r=$('#planres');s.addEventListener('change',()=>{const v=s.value;let m,c='result show';if(!v){r.className='result';return}
