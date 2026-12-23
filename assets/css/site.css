@@ -889,3 +889,14 @@ a.btn.ghost:focus-visible,a.btn.ghost:active{background:var(--blue);border-color
 .num{background-color:#3D7F55}
 .bg-sand .eyebrow{color:#0A5C94}
 .cp-list .num,.num{background:#3D7F55!important}
+
+/* ===== Fees & insurance (24 Dec): Laura's confirmed list and fees ===== */
+.ins-title{margin:.2em 0 .25em}.ins-lead{margin:0 0 26px}
+.ins-oon{margin:22px 0 0;padding:14px 18px;border-left:3px solid var(--blue);background:#F3F8FC;border-radius:0 10px 10px 0;color:var(--ink,#363B47)}
+.fee-grid{align-items:stretch}.fee-card{display:flex;flex-direction:column}.fee-card .link-arrow{margin-top:auto;padding-top:14px}
+.fee-card h3{min-height:2.5em}
+.fee-tiers{list-style:none;margin:6px 0 4px;padding:0}.fee-tiers li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid #E8E1D6}.fee-tiers li:last-child{border-bottom:0}
+.fee-tiers b{font:400 1.9rem/1 var(--head);color:var(--navy);min-width:4.6ch}.fee-tiers span{color:#565C68;font-size:.95rem}
+.fee-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;background:#fff;border:1px solid #E8E1D6;border-radius:18px;overflow:hidden}
+.fee-notes>div{padding:22px 24px}.fee-notes>div+div{border-left:1px solid #E8E1D6}.fee-notes b{display:block;color:var(--navy);font-size:1.02rem;margin-bottom:4px}.fee-notes p{margin:0;color:#565C68;font-size:.95rem}
+@media (max-width:860px){.fee-card h3{min-height:0}.fee-notes{grid-template-columns:1fr}.fee-notes>div+div{border-left:0;border-top:1px solid #E8E1D6}}
