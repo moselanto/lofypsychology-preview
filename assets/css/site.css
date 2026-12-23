@@ -805,3 +805,45 @@ body .plan .who-tag{font-size:.78rem}body .mobile-dock a span{font-size:.76rem}
 .abg-more span{transition:margin .2s}.abg-more:hover span{margin-left:4px}
 @media (max-width:1100px){.abg-col{padding:26px 24px}}
 @media (max-width:760px){.abg-col{padding:24px 22px;text-align:left}.abg-t{font-size:1.3rem}}
+
+/* About credentials redesign 21:20 */
+#credentials .sec-head{max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.cv-card{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:24px;padding:34px 34px 30px;box-shadow:0 22px 56px rgba(33,29,94,.08);transition:transform .25s,box-shadow .25s}
+.cv-card:hover{transform:translateY(-3px);box-shadow:0 28px 64px rgba(33,29,94,.12)}
+.cv-badge{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.08;background:radial-gradient(circle at 50% 45%,#F3F8FC 0%,#fff 70%);border-radius:18px}
+.cv-badge img{width:100%;height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(33,29,94,.18));transition:transform .25s}
+.cv-card.fam .cv-badge{background:radial-gradient(circle at 50% 45%,#EAF5F2 0%,#fff 70%)}
+.cv-card.fam .cv-badge img{filter:drop-shadow(0 12px 22px rgba(0,95,85,.22))}
+.cv-badge:hover img{transform:scale(1.03)}
+.cv-body{display:flex;flex-direction:column;height:100%}
+.cv-tag{font:700 .76rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.cv-body h3{font:500 1.5rem/1.2 var(--serif);color:var(--navy);margin:10px 0 10px}
+.cv-body p{font-size:.96rem;color:#4A5160;margin:0 0 16px}
+.cv-meta{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cv-meta div{padding:12px 0}.cv-meta div+div{padding-left:16px;border-left:1px solid var(--line)}
+.cv-meta dt{font:700 .76rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cv-meta dd{margin:0;font:600 .96rem/1.3 var(--sans);color:var(--navy)}
+.cv-actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.cv-qr{display:flex;align-items:center;gap:10px}
+.cv-qr img{width:64px;height:64px;border-radius:8px;border:1px solid var(--line);padding:3px;background:#fff}
+.cv-qr small{font-size:.8rem;color:var(--muted);max-width:70px;line-height:1.3}
+.cv-strip{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cv-mini{display:flex;align-items:center;gap:16px;padding:22px 28px}
+.cv-mini+.cv-mini{border-left:1px solid var(--line)}
+.cv-ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.cv-ic svg{width:23px;height:23px}
+.cv-mini-t{flex:1;min-width:0}.cv-mini-t b{display:block;font:500 1.02rem/1.3 var(--head);color:var(--navy)}.cv-mini-t small{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+.cv-mini-a{flex:none;font:700 .9rem var(--sans);color:var(--blue);text-decoration:none;padding:10px 16px;border:1px solid var(--line);border-radius:999px;transition:background .2s}
+.cv-mini-a:hover{background:var(--sky);color:var(--navy)}
+@media (max-width:1100px){.cv-grid{grid-template-columns:1fr}.cv-card{grid-template-columns:170px 1fr}}
+@media (max-width:760px){.cv-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 22px;gap:18px}.cv-badge{width:150px}.cv-body{align-items:center}.cv-meta{width:100%;text-align:left}.cv-actions{justify-content:center}.cv-strip{grid-template-columns:1fr}.cv-mini+.cv-mini{border-left:0;border-top:1px solid var(--line)}.cv-mini{padding:18px 18px;gap:12px}.cv-mini-a{padding:9px 13px}}
+
+.cv-side{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cv-side .cv-badge{width:100%}
+.cv-side .cv-qr{flex-direction:column;gap:6px;text-align:center}
+.cv-side .cv-qr small{max-width:none}
+.cv-actions{margin-top:0}
+.cv-card{align-items:stretch}
+@media (max-width:1100px){.cv-strip{grid-template-columns:1fr}.cv-mini+.cv-mini{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.cv-side{flex-direction:row;justify-content:center;gap:20px}.cv-side .cv-badge{width:140px}.cv-mini{flex-wrap:wrap}.cv-mini-t{min-width:180px}}
