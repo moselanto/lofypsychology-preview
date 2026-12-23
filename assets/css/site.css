@@ -433,3 +433,13 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
  .crumb,.crumb a{color:#fff;opacity:.92}
  .planlist{grid-template-columns:1fr 1fr!important}.planlist div{text-align:center;font-size:.86rem;padding:12px 10px}
 }
+/* APIT credential (23 Dec 2026) */
+.cred{display:grid;grid-template-columns:minmax(140px,190px) 1fr;gap:28px;align-items:center;text-align:left}
+.cred-badge{display:block;transition:transform .25s}.cred-badge:hover{transform:translateY(-3px)}
+.cred-badge img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 26px rgba(33,29,94,.18))}
+.cred-txt h3{margin:6px 0 8px;font-size:1.25rem;line-height:1.3}.cred-txt p{margin:0 0 14px}
+.cred-qr{display:flex;gap:14px;align-items:center;font-size:.86rem;color:var(--muted)}
+.cred-qr img{width:84px;height:84px;border-radius:8px;background:#fff;padding:4px;border:1px solid var(--line);flex:none}
+.cred.stack{grid-template-columns:1fr;justify-items:center;text-align:center}.cred.stack .cred-badge{max-width:200px}.cred.stack .cred-qr{justify-content:center;text-align:left}
+.prose p{margin:0 0 1.05em}
+@media (max-width:760px){.cred{grid-template-columns:1fr;justify-items:center;text-align:center}.cred-badge{max-width:180px}.cred-qr{justify-content:center;text-align:left}.prose p{text-align:left}}
