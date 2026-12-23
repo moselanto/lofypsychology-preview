@@ -619,3 +619,39 @@ body.review [data-draft]{outline:2px dashed #E0C35C;outline-offset:8px;border-ra
  .hm-psy-badge{position:relative;right:auto;bottom:auto;margin:-46px auto 0;max-width:330px;text-align:left}.hm-psy-media::before{inset:-14px 24px 24px -14px}
  .hm-psy-facts li{padding:14px 8px 14px 0}.hm-psy-facts li+li{padding-left:10px}.hm-psy-facts b{font-size:1.35rem}
  .hm-fees2{text-align:center}.hm-fee2{grid-template-columns:1fr;gap:18px;text-align:left;padding:26px 22px}.hm-fee2-price{border-right:0;padding:0 0 16px;border-bottom:1px solid var(--line)}}
+/* Cross-device polish pass (23 Dec 2026, 17:00): readability and touch targets */
+.abg-h,.acc-label,.fcta-eyebrow,.who-tag,.hm-fee2-price span{font-size:.76rem}
+.mobile-dock span{font-size:.7rem;letter-spacing:.01em}
+.crumb a{display:inline-block;padding:6px 0}
+.logos-dots button{width:24px;height:24px;padding:8px;background-clip:content-box;box-sizing:border-box}
+.logos-dots button[aria-current=true]{width:38px;padding:8px}
+.logos-dots{gap:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.small.center,.small.muted.center{max-width:780px;margin-left:auto;margin-right:auto}
+.topbar a{display:inline-block;padding:4px 0}
+@media (max-width:900px){
+ .chip{min-height:40px;display:inline-flex;align-items:center}
+ .link-arrow{display:inline-flex;align-items:center;min-height:40px}
+ .cred-qr a,.hm-psy-badge span a,.hm-apit a{display:inline-block;padding:6px 0}
+ .acc-txt a{display:inline-block;padding:6px 0}}
+/* Best-of inspiration pass (23 Dec 2026, 17:10)
+   Sheri Long: warm serif headings + handwritten script accents; Psych Specialties: calm cream + soft gold detail, insurance "Check your coverage";
+   Edina Psych: "Where Dr. Lofy practices" map in the bio. */
+:root{--gold:#C9A46A;--script:'Allura','Cormorant Garamond',cursive}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1.08}
+h1{font-size:clamp(2.9rem,5.8vw,5.2rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
+.hm-hero .ab-intro h1,.ab-intro h1{font-size:clamp(3rem,5.4vw,4.7rem);line-height:1.02}
+.hm-hero .ab-intro h1 em,.hm-psy-text h2 em{font-weight:500}
+.statement-big,.quote-card,.hm-quote,.ab-pull{font-family:var(--serif)}
+.eyebrow{position:relative}
+.script{display:block;font:400 clamp(2rem,3vw,2.6rem)/1 var(--script);color:var(--gold);margin:0 0 4px;letter-spacing:0}
+.center .script,.sec-head .script,.hm-fees2 .script{text-align:inherit}
+.hm-trust,.ab-glance,.glance{border-top:3px solid var(--gold)}
+.ab-name{border-left-color:var(--gold)}
+.ins-cta{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.ab-where{background:var(--cream)}
+.ab-where-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.ab-where h2{margin:0 0 16px}
+@media (max-width:900px){.ab-where-grid{grid-template-columns:1fr;gap:34px;text-align:center}.ab-where p{text-align:left}}
+@media (max-width:560px){h1{font-size:2.6rem}h2{font-size:2rem}.hm-hero .ab-intro h1,.ab-intro h1{font-size:2.75rem}.script{font-size:2rem}}
