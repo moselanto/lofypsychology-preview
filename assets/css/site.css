@@ -708,3 +708,55 @@ h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
 @media (max-width:760px){.fa-hero{padding:28px 0 70px;text-align:left}.fa-cred{grid-template-columns:1fr;justify-items:center;text-align:center;padding:30px 22px;gap:22px}.fa-cred-seal{max-width:170px}.fa-cred-links{justify-content:center}.fa-hero-media{max-width:330px}.fa-float{left:0;right:0;margin:auto;bottom:-30px;max-width:280px}.fa-cards{grid-template-columns:1fr}.fa-way{padding:22px;gap:14px}.fa-quote{padding:60px 0}.cred-links{justify-content:center}}
 .fa-hero{overflow:hidden}@media (max-width:760px){.fa-hero-media:before{inset:18px -12px -14px 18px}}
 .fa-hero .crumb,.fa-hero .crumb a{color:var(--muted);opacity:1}.fa-hero .crumb a{text-decoration:underline;text-decoration-color:var(--line)}
+
+/* Laptop first-screen fit 21:00: hero fits the first screen on 13.3", 14", 15.6" and MacBook screens */
+:root{--chrome:160px}
+@media (min-width:1025px){
+ .proto{padding:5px 16px}
+ .topbar .wrap{padding-top:6px;padding-bottom:6px}
+ .hrow{min-height:78px}
+ .brand img{height:56px}
+ .hm-hero,.ab-hero,.fa-hero{--pt:clamp(22px,4.2vh,60px);--gap:clamp(22px,4vh,52px);--ph:clamp(330px,calc(100vh - var(--chrome) - var(--pt) - var(--gap) - 30px),580px);padding-top:var(--pt)}
+ .hm-hero,.ab-hero{padding-bottom:calc(var(--gap) + 96px)}
+ .fa-hero{padding-bottom:calc(var(--gap) + 46px)}
+ .hm-hero .ab-hero-grid,.ab-hero .ab-hero-grid,.fa-hero-grid{min-height:calc(100vh - var(--chrome) - var(--pt) - var(--gap));align-items:center}
+ .ab-portrait,.fa-hero-media{width:calc(var(--ph) * .8);max-width:none;justify-self:end}
+ .ab-frame,.fa-frame{height:var(--ph);width:100%;aspect-ratio:auto}
+ .ab-intro h1,.hm-hero .ab-intro h1{font-size:clamp(2.6rem,min(5.2vw,8.6vh),4.6rem);line-height:1.04;margin-bottom:clamp(12px,2.4vh,22px)}
+ .fa-hero h1{font-size:clamp(2.5rem,min(4.8vw,8.2vh),4.3rem);margin-bottom:clamp(10px,2.2vh,18px)}
+ .ab-lead,.fa-hero .lead{font-size:clamp(1.04rem,2.35vh,1.28rem);line-height:1.6;margin-bottom:clamp(16px,3vh,28px)}
+ .hm-pill{margin-bottom:clamp(12px,2.6vh,26px)}
+ .hm-checks{margin-top:clamp(14px,3vh,30px)}
+ .ab-intro .crumb,.fa-hero .crumb{margin-bottom:clamp(10px,2.2vh,22px)}
+ .fa-hero .script{font-size:clamp(1.6rem,3.6vh,2.2rem)}
+ .fa-hero .actions{margin-top:clamp(14px,2.8vh,26px)}
+ .ab-float{bottom:clamp(22px,5vh,38px)}
+}
+@media (min-width:1025px) and (max-height:680px){
+ .hm-checks{display:none}
+ .ab-intro .btn,.fa-hero .btn{padding-top:13px;padding-bottom:13px}
+}
+@media (min-width:1025px) and (max-height:560px){
+ .hm-hero .ab-hero-grid,.ab-hero .ab-hero-grid,.fa-hero-grid{min-height:0}
+}
+@media (min-width:1025px){.ab-intro h1,.hm-hero .ab-intro h1{font-size:clamp(2.6rem,min(4.5vw,8.6vh),4.4rem)}}
+/* Mobile first screen with her photo 21:30 */
+@media (max-width:900px){
+ .hm-hero,.fa-hero{--mph:clamp(230px,44svh,380px)}
+ .hm-hero{padding-top:20px}
+ .hm-hero .ab-portrait,.fa-hero-media{order:-1;width:calc(var(--mph) * .8);max-width:none;justify-self:center;margin:0 auto 38px}
+ .hm-hero .ab-frame,.fa-frame{height:var(--mph);width:100%;aspect-ratio:auto}
+ .hm-hero .ab-frame img{object-position:50% 25%}
+ .hm-hero .ab-portrait::before,.fa-hero-media:before{inset:16px -14px -14px 16px}
+ .hm-hero .ab-float{left:50%;right:auto;transform:translateX(-50%);bottom:-26px;white-space:nowrap;max-width:none;padding:9px 14px 9px 10px}
+ .hm-hero .ab-float img{width:32px;height:38px}
+ .hm-pill{margin-bottom:14px}
+ .fa-hero{padding-top:20px}
+ .fa-hero-grid{gap:30px}
+ .fa-float{left:50%;right:auto;transform:translateX(-50%);bottom:-28px;margin:0;width:max-content;max-width:300px;padding:9px 14px 9px 9px}
+ .fa-float img{width:48px;height:48px}
+}
+@media (max-width:420px){.hm-pill{font-size:.78rem;padding:7px 13px}}
+@media (max-width:900px){.hm-hero,.fa-hero{--mph:clamp(196px,34svh,360px)}.hm-hero .ab-portrait{margin-bottom:34px}}
+@media (max-width:480px){.hm-pill{font-size:.72rem;padding:6px 11px;gap:7px;margin-bottom:10px;white-space:nowrap}.hm-hero .ab-intro h1{font-size:clamp(2.15rem,9.4vw,2.6rem)}.fa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}}
+@media (max-width:900px){.fa-float{white-space:nowrap;max-width:calc(100vw - 28px);bottom:-30px}.fa-float small{font-size:.74rem}.fa-hero-media{margin-bottom:44px}}

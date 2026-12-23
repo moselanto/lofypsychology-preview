@@ -74,3 +74,6 @@ if(page==='contact'){const dow=new Date().getDay();$$('.hours tr').forEach(r=>{i
   $('#cmailto').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry: '+tl)}&body=${encodeURIComponent(body)}`;f.style.display='none';const s=$('#csuccess');s.classList.add('show');s.focus()});
  $('#cagain').addEventListener('click',()=>{f.reset();st.value='MN';f.style.display='';$('#csuccess').classList.remove('show');upd()})}
 })();
+
+/* first-screen fit: measure banner + top bar + header */
+(function(){const r=document.documentElement;const f=()=>{let h=0;['.proto','.topbar','.header'].forEach(s=>{const e=document.querySelector(s);if(e&&getComputedStyle(e).display!=='none')h+=e.offsetHeight});r.style.setProperty('--chrome',h+'px')};f();addEventListener('resize',f);addEventListener('load',f)})();
