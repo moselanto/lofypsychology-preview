@@ -1013,3 +1013,13 @@ section .grid2:has(>.quote-card){align-items:stretch}
 @media (max-width:980px){.methods{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-layout{grid-template-columns:1fr}.faq-aside{position:static;grid-template-columns:1fr 1fr}.office-grid{grid-template-columns:1fr}.office-map{min-height:340px}}
 @media (max-width:900px){.who{grid-template-columns:1fr;gap:18px;padding:16px}.who>div{padding:0 8px 10px}.who:nth-child(even) .photo{order:0}}
 @media (max-width:600px){.methods{grid-template-columns:1fr}.faq-aside{grid-template-columns:1fr}.office-card{padding:26px 22px}.grid2>.quote-card{padding:26px 24px}}
+
+/* ===== Final refinement pass (24 Dec): comfortable tap targets and minimum text size ===== */
+.mobile-dock a span,.mobile-dock span{font-size:12px}
+.flegal a{display:inline-flex;align-items:center;min-height:36px;padding:0 2px}
+.textsize button{min-width:40px;min-height:36px}
+.abg-more,.cv-mini-a{display:inline-flex;align-items:center;min-height:40px}
+a[href*="psypact"].link-arrow,.hm-psy a{min-height:40px;display:inline-flex;align-items:center}
+.subnav a{min-height:44px;display:inline-flex;align-items:center}
+.logos-dots button{min-width:32px;min-height:32px;background-clip:content-box;padding:10px}
+.mobile-dock a span,.mobile-dock span{font-size:12px!important}
