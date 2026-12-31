@@ -29,7 +29,7 @@ try{setR(localStorage.getItem('lofyReview')==='1')}catch(e){}
 let fs=1;try{fs=+localStorage.getItem('lofyFs')||1}catch(e){}
 const setFs=v=>{fs=Math.min(1.3,Math.max(.9,Math.round(v*100)/100));document.documentElement.style.setProperty('--fs',fs);try{localStorage.setItem('lofyFs',fs)}catch(e){}};setFs(fs);
 $$('[data-fs]').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.fs;setFs(d==='0'?1:fs+(+d));toast('Text size '+Math.round(fs*100)+'%')}));
-$$('.year').forEach(y=>y.textContent=new Date().getFullYear());
+$$('.year').forEach(y=>y.textContent=Math.max(2027,new Date().getFullYear()));
 /* reveal */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e))}else $$('.rv').forEach(e=>e.classList.add('in'));
 /* mobile: open the menu group for the current page */
