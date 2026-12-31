@@ -1023,3 +1023,11 @@ a[href*="psypact"].link-arrow,.hm-psy a{min-height:40px;display:inline-flex;alig
 .subnav a{min-height:44px;display:inline-flex;align-items:center}
 .logos-dots button{min-width:32px;min-height:32px;background-clip:content-box;padding:10px}
 .mobile-dock a span,.mobile-dock span{font-size:12px!important}
+
+/* Approach page cards (31 Dec) */
+.apgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+.apcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.apcard>img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.apcard .apbody{padding:26px 28px 30px}
+.apcard h3{margin-top:0}
+@media (max-width:980px){.apgrid{grid-template-columns:1fr;max-width:640px;margin:0 auto}}
