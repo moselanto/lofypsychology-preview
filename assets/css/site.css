@@ -1038,3 +1038,6 @@ a[href*="psypact"].link-arrow,.hm-psy a{min-height:40px;display:inline-flex;alig
 .ogrid img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
 .ogrid figure:first-child img{aspect-ratio:auto;min-height:100%}
 @media (max-width:760px){.ogrid{grid-template-columns:1fr 1fr}.ogrid figure:first-child{grid-column:1/-1}.ogrid figure:first-child img{aspect-ratio:3/2}}
+
+/* Portrait framing (31 Dec, v28): crops are already shoulders up */
+.ab-frame img{object-position:50% 30%;image-rendering:auto}
